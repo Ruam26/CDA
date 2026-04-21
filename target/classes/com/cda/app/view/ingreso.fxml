@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.cda.app.controller.IngresoController"
+      styleClass="main-root"
+      stylesheets="@styles.css"
+      VBox.vgrow="ALWAYS">
+
+    <!-- Header -->
+    <VBox styleClass="page-header">
+        <Label styleClass="page-title" text="Ingreso de Vehículo"/>
+        <Label fx:id="lblStep" styleClass="page-subtitle" text="Paso 1 de 3"/>
+    </VBox>
+
+    <!-- Step indicators -->
+    <HBox styleClass="step-bar" alignment="CENTER" spacing="8"
+          style="-fx-padding:20 0 0 0;">
+        <Label fx:id="indStep1" text="1" styleClass="step-indicator step-active"/>
+        <Region styleClass="step-line"/>
+        <Label fx:id="indStep2" text="2" styleClass="step-indicator"/>
+        <Region styleClass="step-line"/>
+        <Label fx:id="indStep3" text="3" styleClass="step-indicator"/>
+    </HBox>
+
+    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS"
+                style="-fx-background-color:transparent;-fx-background:transparent;">
+        <VBox styleClass="module-content" spacing="16">
+            <padding><Insets top="16" right="28" bottom="24" left="28"/></padding>
+
+            <!-- ══ PASO 1: CLIENTE ══ -->
+            <VBox fx:id="stepCliente" styleClass="form-card" spacing="10">
+                <Label text="Datos del Cliente" styleClass="form-title"/>
+
+                <HBox spacing="12" alignment="CENTER_LEFT">
+                    <TextField fx:id="txtCedula" promptText="Número de cédula"
+                               styleClass="text-field" HBox.hgrow="ALWAYS"/>
+                    <Button text="Buscar" styleClass="btn-secondary" onAction="#onBuscarCliente"/>
+                </HBox>
+
+                <GridPane hgap="16" vgap="8">
+                    <columnConstraints>
+                        <ColumnConstraints hgrow="ALWAYS" percentWidth="50"/>
+                        <ColumnConstraints hgrow="ALWAYS" percentWidth="50"/>
+                    </columnConstraints>
+
+                    <Label text="Nombre completo *" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                    <Label text="Teléfono" styleClass="form-label" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                    <TextField fx:id="txtNombreCliente" promptText="Juan Pérez"
+                               styleClass="text-field" maxWidth="Infinity"
+                               GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                    <TextField fx:id="txtTelefono" promptText="3001234567"
+                               styleClass="text-field" maxWidth="Infinity"
+                               GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                    <Label text="Correo electrónico" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                    <Label text="Dirección" styleClass="form-label" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                    <TextField fx:id="txtCorreoCliente" promptText="correo@ejemplo.com"
+                               styleClass="text-field" maxWidth="Infinity"
+                               GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                    <TextField fx:id="txtDireccion" promptText="Calle 10 # 5-20"
+                               styleClass="text-field" maxWidth="Infinity"
+                               GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                </GridPane>
+            </VBox>
+
+            <!-- ══ PASO 2: VEHÍCULO ══ -->
+            <VBox fx:id="stepVehiculo" styleClass="form-card" spacing="10"
+                  visible="false" managed="false">
+                <Label text="Datos del Vehículo" styleClass="form-title"/>
+
+                <!-- Búsqueda por placa -->
+                <HBox spacing="12" alignment="CENTER_LEFT">
+                    <TextField fx:id="txtPlaca" promptText="Placa (ej: ABC123)"
+                               styleClass="text-field" HBox.hgrow="ALWAYS"/>
+                    <Button text="Buscar" styleClass="btn-secondary" onAction="#onBuscarVehiculo"/>
+                </HBox>
+
+                <Label fx:id="lblVehiculoEstado"
+                       style="-fx-text-fill:#aaaaaa;-fx-font-size:12px;" text=""/>
+
+                <GridPane hgap="16" vgap="8">
+                    <columnConstraints>
+                        <ColumnConstraints hgrow="ALWAYS" percentWidth="50"/>
+                        <ColumnConstraints hgrow="ALWAYS" percentWidth="50"/>
+                    </columnConstraints>
+
+                    <Label text="Tipo de vehículo *" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                    <Label text="Año (modelo) *"     styleClass="form-label" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                    <ComboBox fx:id="cmbTipo" styleClass="combo-box"
+                              maxWidth="Infinity"
+                              GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                    <TextField fx:id="txtModelo" promptText="2018"
+                               styleClass="text-field" maxWidth="Infinity"
+                               GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                </GridPane>
+            </VBox>
+
+            <!-- ══ PASO 3: CITA ══ -->
+            <VBox fx:id="stepCita" styleClass="form-card" spacing="10"
+                  visible="false" managed="false">
+                <Label text="Agendar Cita" styleClass="form-title"/>
+
+                <GridPane hgap="16" vgap="8">
+                    <columnConstraints>
+                        <ColumnConstraints hgrow="ALWAYS" percentWidth="50"/>
+                        <ColumnConstraints hgrow="ALWAYS" percentWidth="50"/>
+                    </columnConstraints>
+
+                    <Label text="Fecha *" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                    <Label text="Hora *" styleClass="form-label" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                    <DatePicker fx:id="dpFecha" maxWidth="Infinity"
+                                GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                    <ComboBox fx:id="cmbHora" styleClass="combo-box" maxWidth="Infinity"
+                              GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                </GridPane>
+
+                <!-- Tarifa calculada -->
+                <HBox alignment="CENTER_LEFT" spacing="12"
+                      style="-fx-background-color:#1e1e1e;-fx-background-radius:8;-fx-padding:12 16;">
+                    <Label text="Tarifa calculada:" style="-fx-text-fill:#aaaaaa;-fx-font-size:13px;"/>
+                    <Label fx:id="lblTarifa"
+                           style="-fx-text-fill:#F3A800;-fx-font-size:18px;-fx-font-weight:bold;"
+                           text="Seleccione tipo y año"/>
+                </HBox>
+
+                <Label text="Notas adicionales" styleClass="form-label"/>
+                <TextArea fx:id="txtNotas" promptText="Observaciones opcionales..."
+                          styleClass="text-area" prefHeight="80" maxWidth="Infinity"
+                          wrapText="true"/>
+            </VBox>
+
+            <!-- ── Navegación ── -->
+            <HBox spacing="12" alignment="CENTER_RIGHT">
+                <Button fx:id="btnAnterior" text="← Anterior" styleClass="btn-secondary"
+                        visible="false" onAction="#onAnterior"/>
+                <Button fx:id="btnSiguiente" text="Siguiente →" styleClass="btn-primary"
+                        onAction="#onSiguiente"/>
+                <Button fx:id="btnGuardar" text="✔ Guardar Cita" styleClass="btn-primary"
+                        visible="false" managed="false" onAction="#onGuardar"
+                        style="-fx-background-color:#66bb6a;-fx-text-fill:#111;"/>
+            </HBox>
+
+        </VBox>
+    </ScrollPane>
+
+</VBox>

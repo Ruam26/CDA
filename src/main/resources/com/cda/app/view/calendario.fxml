@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.cda.app.controller.CalendarioController"
+      styleClass="main-root"
+      stylesheets="@styles.css"
+      VBox.vgrow="ALWAYS">
+
+    <!-- Header -->
+    <VBox styleClass="page-header">
+        <Label styleClass="page-title" text="Calendario de Citas"/>
+        <Label styleClass="page-subtitle" text="Gestione y actualice el estado de las citas"/>
+    </VBox>
+
+    <VBox styleClass="module-content" VBox.vgrow="ALWAYS" spacing="14">
+        <padding><Insets top="20" right="28" bottom="20" left="28"/></padding>
+
+        <!-- Filtros -->
+        <HBox styleClass="filter-bar" spacing="10" alignment="CENTER_LEFT">
+
+            <!-- Búsqueda por cédula -->
+            <Label text="Cédula:" style="-fx-text-fill:#aaaaaa;"/>
+            <TextField fx:id="txtFiltroCedula" promptText="Buscar por cédula..." prefWidth="160"/>
+            <Button text="Buscar" styleClass="btn-primary" onAction="#onBuscarCedula"/>
+
+            <Label text="|" style="-fx-text-fill:#333;-fx-padding:0 4;"/>
+
+            <!-- Filtro por fecha -->
+            <Label text="Fecha:" style="-fx-text-fill:#aaaaaa;"/>
+            <DatePicker fx:id="dpFiltroFecha" prefWidth="140"/>
+            <Button text="Filtrar" styleClass="btn-secondary" onAction="#onFiltrarFecha"/>
+            <Button text="Hoy" styleClass="btn-secondary" onAction="#onHoy"/>
+
+            <Label text="|" style="-fx-text-fill:#333;-fx-padding:0 4;"/>
+
+            <!-- Estado -->
+            <Label text="Estado:" style="-fx-text-fill:#aaaaaa;"/>
+            <ComboBox fx:id="cmbFiltroEstado" styleClass="combo-box" prefWidth="140"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Label fx:id="lblTotal"
+                   style="-fx-text-fill:#F3A800;-fx-font-weight:bold;-fx-font-size:13px;"/>
+        </HBox>
+
+        <!-- Action bar -->
+        <HBox styleClass="action-bar" spacing="10" alignment="CENTER_LEFT">
+            <Button text="✎  Cambiar Estado" styleClass="btn-secondary" onAction="#onCambiarEstado"/>
+            <Button text="✖  Cancelar Cita"  styleClass="btn-danger"    onAction="#onCancelarCita"/>
+            <Button text="🗑  Eliminar Cita"  styleClass="btn-danger"    onAction="#onEliminarCita"/>
+            <Label text="Doble clic en una fila para cambiar estado"
+                   style="-fx-text-fill:#555;-fx-font-size:11px;-fx-padding:0 0 0 12;"/>
+        </HBox>
+
+        <!-- Tabla -->
+        <TableView fx:id="tableCitas" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colFecha"   text="Fecha / Hora"     prefWidth="150"/>
+                <TableColumn fx:id="colCedula"  text="Cédula"           prefWidth="110"/>
+                <TableColumn fx:id="colCliente" text="Cliente"          prefWidth="180"/>
+                <TableColumn fx:id="colPlaca"   text="Placa"            prefWidth="90"/>
+                <TableColumn fx:id="colTipo"    text="Tipo"             prefWidth="100"/>
+                <TableColumn fx:id="colEstado"  text="Estado"           prefWidth="110"/>
+                <TableColumn fx:id="colCosto"   text="Costo"            prefWidth="110"/>
+            </columns>
+            <placeholder>
+                <Label text="No hay citas para los filtros seleccionados."
+                       style="-fx-text-fill:#555;"/>
+            </placeholder>
+        </TableView>
+
+    </VBox>
+</VBox>

@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane prefHeight="620" prefWidth="980" styleClass="login-root" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.cda.app.controller.LoginController">
+
+    <!-- Fondo: imagen del taller -->
+    <ImageView fitHeight="620" fitWidth="980" preserveRatio="false" smooth="true">
+        <image><Image url="@login-bg.png" /></image>
+    </ImageView>
+
+    <!-- Overlay oscuro -->
+    <Region style="-fx-background-color:rgba(0,0,0,0.60);" />
+
+    <!-- Contenido -->
+    <HBox>
+
+        <!-- ══ PANEL IZQUIERDO ══ -->
+        <VBox alignment="CENTER" maxWidth="420" minWidth="420" style="-fx-background-color:rgba(10,10,10,0.90);">
+            <padding><Insets left="50" right="50" /></padding>
+
+            <Region maxWidth="Infinity" style="-fx-background-color:#F3A800;-fx-pref-height:5;-fx-min-height:5;" />
+
+            <VBox alignment="CENTER" spacing="0" VBox.vgrow="ALWAYS">
+
+                <!-- ── LOGIN ── -->
+                <VBox fx:id="paneLogin" spacing="0">
+                    <Label styleClass="login-welcome-tag" text="BIENVENIDO"><VBox.margin><Insets bottom="4" /></VBox.margin></Label>
+                    <Label styleClass="login-title" text="Iniciar Sesión" />
+                    <Label styleClass="login-subtitle" text="Centro de Diagnóstico Automotor Scooters" />
+
+                    <Label styleClass="input-label" text="CORREO ELECTRÓNICO" />
+                    <HBox prefHeight="31.0" prefWidth="319.0" style="-fx-background-radius: 90; -fx-background-color: transparent;">
+                        <Label styleClass="input-icon" text="✉" />
+                        <TextField fx:id="txtCorreoLogin" focusTraversable="false" onAction="#onIngresar" promptText="tu@correo.com" style="-fx-background-radius: 90;" styleClass="input-inner" HBox.hgrow="ALWAYS" />
+                    </HBox>
+
+                    <Label styleClass="input-label" text="CONTRASEÑA" />
+                    <HBox style="-fx-background-radius: 90; -fx-background-color: transparent;">
+                        <Label styleClass="input-icon" text="🔒" />
+                        <PasswordField fx:id="txtPasswordLogin" onAction="#onIngresar" promptText="••••••••" style="-fx-background-radius: 90;" styleClass="input-inner" HBox.hgrow="ALWAYS" />
+                    </HBox>
+
+                    <Label fx:id="lblLoginError" styleClass="error-label" maxWidth="Infinity" wrapText="true"/>
+
+                    <Button maxWidth="1.7976931348623157E308" onAction="#onIngresar" styleClass="btn-primary" text="INGRESAR" textAlignment="CENTER">
+                        <VBox.margin><Insets top="20" /></VBox.margin>
+                    </Button>
+
+                    <!-- Links -->
+                    <HBox alignment="CENTER" spacing="20">
+                        <VBox.margin><Insets top="14" /></VBox.margin>
+                        <Button onAction="#onMostrarRecuperar" styleClass="btn-link" text="¿Olvidaste tu contraseña?" />
+                        <Label style="-fx-text-fill:#333333;" text="|" />
+                        <Button onAction="#onMostrarRegistro" styleClass="btn-link" text="Regístrate" />
+                    </HBox>
+                </VBox>
+
+                <!-- ── RECUPERAR CONTRASEÑA ── -->
+                <VBox fx:id="paneRecuperar" managed="false" spacing="0" visible="false">
+                    <Label styleClass="login-welcome-tag" text="RECUPERAR ACCESO" />
+                    <Label styleClass="login-title" text="Nueva Contraseña" />
+                    <Label styleClass="login-subtitle" text="Ingresa tu correo y define una nueva contraseña" />
+
+                    <Label styleClass="input-label" text="CORREO REGISTRADO" />
+                    <HBox styleClass="input-group">
+                        <Label styleClass="input-icon" text="✉" />
+                        <TextField fx:id="txtCorreoRecuperar" promptText="tu@correo.com" styleClass="input-inner" HBox.hgrow="ALWAYS" />
+                    </HBox>
+
+                    <Label styleClass="input-label" text="NUEVA CONTRASEÑA" />
+                    <HBox styleClass="input-group">
+                        <Label styleClass="input-icon" text="🔒" />
+                        <PasswordField fx:id="txtNuevaPassword" promptText="Mínimo 6 caracteres" styleClass="input-inner" HBox.hgrow="ALWAYS" />
+                    </HBox>
+
+                    <Label styleClass="input-label" text="CONFIRMAR CONTRASEÑA" />
+                    <HBox styleClass="input-group">
+                        <Label styleClass="input-icon" text="🔒" />
+                        <PasswordField fx:id="txtConfirmarPassword" promptText="Repite tu nueva contraseña" styleClass="input-inner" HBox.hgrow="ALWAYS" />
+                    </HBox>
+
+                    <Label fx:id="lblRecuperarError" maxWidth="Infinity" styleClass="error-label" wrapText="true" />
+
+                    <Button maxWidth="Infinity" onAction="#onCambiarPassword" styleClass="btn-primary" text="CAMBIAR CONTRASEÑA">
+                        <VBox.margin><Insets top="20" /></VBox.margin>
+                    </Button>
+                    <Button onAction="#onVolver" styleClass="btn-link" text="← Volver al inicio de sesión">
+                        <VBox.margin><Insets top="14" /></VBox.margin>
+                    </Button>
+                </VBox>
+
+                <!-- ── REGISTRO ── -->
+                <VBox fx:id="paneRegistro" managed="false" spacing="0" visible="false">
+                    <Label styleClass="login-welcome-tag" text="CREAR CUENTA" />
+                    <Label styleClass="login-title" text="Nuevo Usuario" />
+                    <Label styleClass="login-subtitle" text="Completa los datos para registrarte" />
+
+                    <Label styleClass="input-label" text="NOMBRE COMPLETO" />
+                    <HBox styleClass="input-group">
+                        <Label styleClass="input-icon" text="👤" />
+                        <TextField fx:id="txtNombreReg" promptText="Juan Pérez" styleClass="input-inner" HBox.hgrow="ALWAYS" />
+                    </HBox>
+
+                    <Label styleClass="input-label" text="CORREO ELECTRÓNICO" />
+                    <HBox styleClass="input-group">
+                        <Label styleClass="input-icon" text="✉" />
+                        <TextField fx:id="txtCorreoReg" promptText="tu@correo.com" styleClass="input-inner" HBox.hgrow="ALWAYS" />
+                    </HBox>
+
+                    <Label styleClass="input-label" text="CONTRASEÑA" />
+                    <HBox styleClass="input-group">
+                        <Label styleClass="input-icon" text="🔒" />
+                        <PasswordField fx:id="txtPasswordReg" promptText="Mínimo 6 caracteres" styleClass="input-inner" HBox.hgrow="ALWAYS" />
+                    </HBox>
+
+                    <Label styleClass="input-label" text="CONFIRMAR CONTRASEÑA" />
+                    <HBox styleClass="input-group">
+                        <Label styleClass="input-icon" text="🔒" />
+                        <PasswordField fx:id="txtConfirmarReg" promptText="Repite tu contraseña" styleClass="input-inner" HBox.hgrow="ALWAYS" />
+                    </HBox>
+
+                    <Label fx:id="lblRegError" maxWidth="Infinity" styleClass="error-label" wrapText="true" />
+
+                    <Button maxWidth="Infinity" onAction="#onRegistrar" styleClass="btn-primary" text="REGISTRAR">
+                        <VBox.margin><Insets top="20" /></VBox.margin>
+                    </Button>
+                    <Button onAction="#onVolver" styleClass="btn-link" text="← Volver al inicio de sesión">
+                        <VBox.margin><Insets top="14" /></VBox.margin>
+                    </Button>
+                </VBox>
+
+            </VBox>
+
+            <Region maxWidth="Infinity" style="-fx-background-color:#F3A800;-fx-pref-height:5;-fx-min-height:5;" />
+        </VBox>
+
+        <!-- ══ ZONA DERECHA – solo imagen de fondo ══ -->
+        <VBox HBox.hgrow="ALWAYS" />
+
+    </HBox>
+
+</StackPane>

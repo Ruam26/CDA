@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.cda.app.controller.VehiculosController"
+      styleClass="main-root"
+      VBox.vgrow="ALWAYS">
+
+    <VBox styleClass="page-header">
+        <Label styleClass="page-title" text="Vehiculos"/>
+        <Label styleClass="page-subtitle" text="Consulta y actualiza la tecnomecanica de cada vehiculo"/>
+    </VBox>
+
+    <VBox styleClass="module-content" VBox.vgrow="ALWAYS" spacing="14">
+        <padding><Insets top="20" right="28" bottom="20" left="28"/></padding>
+
+        <!-- Barra de filtro -->
+        <HBox styleClass="filter-bar" spacing="10" alignment="CENTER_LEFT">
+            <Label text="Placa:" style="-fx-text-fill:#aaaaaa;"/>
+            <TextField fx:id="txtBuscarPlaca" promptText="Placa..." prefWidth="130"/>
+            <Label text="Cedula:" style="-fx-text-fill:#aaaaaa;"/>
+            <TextField fx:id="txtBuscarCedula" promptText="Cedula..." prefWidth="130"/>
+            <Label text="Estado tecno:" style="-fx-text-fill:#aaaaaa;"/>
+            <ComboBox fx:id="cmbEstadoTecno" styleClass="combo-box" prefWidth="150"/>
+            <Button text="Buscar" styleClass="btn-primary" onAction="#onBuscar"/>
+            <Button text="Todos" styleClass="btn-secondary" onAction="#onTodos"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="lblConteo" style="-fx-text-fill:#F3A800;-fx-font-weight:bold;"/>
+        </HBox>
+
+        <!-- Panel edicion fecha -->
+        <HBox fx:id="panelEdicion" styleClass="filter-bar" spacing="14" alignment="CENTER_LEFT"
+              visible="false" managed="false">
+            <Label text="Vehiculo seleccionado:" style="-fx-text-fill:#aaaaaa;"/>
+            <Label fx:id="lblVehiculoSel" style="-fx-text-fill:#ffffff;-fx-font-weight:bold;" text="-"/>
+            <Label text="Inicio tecno:" style="-fx-text-fill:#aaaaaa;"/>
+            <DatePicker fx:id="dpInicioTecno" prefWidth="150"/>
+            <Label fx:id="lblVencimientoCalc"
+                   style="-fx-text-fill:#F3A800;-fx-font-size:13px;" text="Vence: -"/>
+            <Button text="Guardar" styleClass="btn-primary" onAction="#onGuardarFecha"/>
+            <Button text="Cancelar edicion" styleClass="btn-secondary" onAction="#onCancelarEdicion"/>
+        </HBox>
+
+        <!-- Tabla -->
+        <TableView fx:id="tableVehiculos" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colPlaca"       text="Placa"        prefWidth="100"/>
+                <TableColumn fx:id="colTipo"        text="Tipo"         prefWidth="110"/>
+                <TableColumn fx:id="colModelo"      text="Año"          prefWidth="70"/>
+                <TableColumn fx:id="colCedula"      text="Cedula"       prefWidth="110"/>
+                <TableColumn fx:id="colCliente"     text="Propietario"  prefWidth="180"/>
+                <TableColumn fx:id="colInicioTecno" text="Inicio Tecno" prefWidth="120"/>
+                <TableColumn fx:id="colVencimiento" text="Vencimiento"  prefWidth="120"/>
+                <TableColumn fx:id="colEstadoTecno" text="Estado"       prefWidth="110"/>
+            </columns>
+            <placeholder>
+                <Label text="No hay vehiculos registrados." style="-fx-text-fill:#555;"/>
+            </placeholder>
+        </TableView>
+
+    </VBox>
+</VBox>

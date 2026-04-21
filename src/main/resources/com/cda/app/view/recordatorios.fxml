@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.cda.app.controller.RecordatoriosController"
+      styleClass="main-root"
+      VBox.vgrow="ALWAYS">
+
+    <VBox styleClass="page-header">
+        <Label styleClass="page-title" text="Recordatorios"/>
+        <Label styleClass="page-subtitle" text="Automatiza avisos de tecnomecanica y citas por correo y WhatsApp"/>
+    </VBox>
+
+    <VBox styleClass="module-content" VBox.vgrow="ALWAYS" spacing="16">
+        <padding><Insets top="20" right="28" bottom="20" left="28"/></padding>
+
+        <!-- Panel de control -->
+        <HBox styleClass="filter-bar" spacing="16" alignment="CENTER_LEFT">
+            <Label text="Estado del servicio:" style="-fx-text-fill:#aaaaaa;"/>
+            <ToggleButton fx:id="toggleActivo" text="INACTIVO" styleClass="btn-secondary"
+                          onAction="#onToggleActivo"/>
+            <Label fx:id="lblEstadoServicio"
+                   text="El servicio esta desactivado"
+                   style="-fx-text-fill:#ef5350;-fx-font-size:12px;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Procesar ahora" styleClass="btn-primary" onAction="#onProcesarAhora"/>
+        </HBox>
+
+        <!-- Resumen 3 tipos -->
+        <HBox spacing="16">
+            <!-- Tecno por vencer -->
+            <VBox styleClass="metric-card" HBox.hgrow="ALWAYS" spacing="8">
+                <Label text="Tecno por vencer" styleClass="chart-title"
+                       style="-fx-text-fill:#F3A800;"/>
+                <Label fx:id="lblContPorVencer" styleClass="metric-value" text="0"
+                       style="-fx-text-fill:#F3A800;"/>
+                <Label text="Vehiculos con venc. en 30 dias" styleClass="metric-label"/>
+                <Label fx:id="lblUltimoTecnoVencer"
+                       style="-fx-text-fill:#555;-fx-font-size:11px;" text="Nunca enviado"/>
+            </VBox>
+
+            <!-- Tecno vencida -->
+            <VBox styleClass="metric-card" HBox.hgrow="ALWAYS" spacing="8">
+                <Label text="Tecno vencida" styleClass="chart-title"
+                       style="-fx-text-fill:#ef5350;"/>
+                <Label fx:id="lblContVencidas" styleClass="metric-value" text="0"
+                       style="-fx-text-fill:#ef5350;"/>
+                <Label text="Vehiculos con tecno vencida" styleClass="metric-label"/>
+                <Label fx:id="lblUltimoTecnoVencida"
+                       style="-fx-text-fill:#555;-fx-font-size:11px;" text="Nunca enviado"/>
+            </VBox>
+
+            <!-- Citas -->
+            <VBox styleClass="metric-card" HBox.hgrow="ALWAYS" spacing="8">
+                <Label text="Recordatorio de cita" styleClass="chart-title"
+                       style="-fx-text-fill:#66bb6a;"/>
+                <Label fx:id="lblContCitas" styleClass="metric-value" text="0"
+                       style="-fx-text-fill:#66bb6a;"/>
+                <Label text="Citas agendadas para manana" styleClass="metric-label"/>
+                <Label fx:id="lblUltimoCita"
+                       style="-fx-text-fill:#555;-fx-font-size:11px;" text="Nunca enviado"/>
+            </VBox>
+        </HBox>
+
+        <!-- Canales -->
+        <HBox styleClass="filter-bar" spacing="20" alignment="CENTER_LEFT">
+            <Label text="Canales activos:" style="-fx-text-fill:#aaaaaa;"/>
+            <Label fx:id="lblCanalEmail"    style="-fx-font-size:12px;" text="Email: --"/>
+            <Label fx:id="lblCanalWhatsApp" style="-fx-font-size:12px;" text="WhatsApp: --"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="* Configura credenciales en recordatorios.properties"
+                   style="-fx-text-fill:#444;-fx-font-size:11px;"/>
+        </HBox>
+
+        <!-- Historial -->
+        <Label text="Historial de envios recientes" styleClass="chart-title"/>
+        <TableView fx:id="tableHistorial" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colFechaEnvio"  text="Fecha envio"   prefWidth="140"/>
+                <TableColumn fx:id="colTipoRec"     text="Tipo"          prefWidth="160"/>
+                <TableColumn fx:id="colClienteRec"  text="Cliente"       prefWidth="180"/>
+                <TableColumn fx:id="colDetalle"     text="Vehiculo/Cita" prefWidth="130"/>
+                <TableColumn fx:id="colEmailOk"     text="Email"         prefWidth="70"/>
+                <TableColumn fx:id="colWaOk"        text="WhatsApp"      prefWidth="90"/>
+            </columns>
+            <placeholder>
+                <Label text="No hay recordatorios enviados aun."
+                       style="-fx-text-fill:#555;"/>
+            </placeholder>
+        </TableView>
+
+    </VBox>
+</VBox>

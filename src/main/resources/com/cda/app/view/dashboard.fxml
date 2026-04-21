@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.cda.app.controller.DashboardController"
+      styleClass="main-root"
+      VBox.vgrow="ALWAYS">
+
+    <VBox styleClass="page-header">
+        <Label fx:id="lblUsuarioBienvenida" styleClass="page-title" text="Bienvenido"/>
+        <Label fx:id="lblFecha" styleClass="page-subtitle" text="Hoy"/>
+    </VBox>
+
+    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS"
+                style="-fx-background-color:transparent;-fx-background:transparent;">
+        <VBox spacing="20">
+            <padding><Insets top="24" right="28" bottom="24" left="28"/></padding>
+
+            <!-- Fila 1 -->
+            <HBox spacing="16">
+                <VBox styleClass="metric-card" HBox.hgrow="ALWAYS" spacing="6">
+                    <HBox spacing="12" alignment="CENTER_LEFT">
+                        <Label text="Ingresos" styleClass="metric-icon"/>
+                        <VBox>
+                            <Label fx:id="lblIngresos" styleClass="metric-value" text="0"/>
+                            <Label text="Ingresos del dia" styleClass="metric-label"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
+
+                <VBox styleClass="metric-card" HBox.hgrow="ALWAYS" spacing="6">
+                    <HBox spacing="12" alignment="CENTER_LEFT">
+                        <Label text="Citas" styleClass="metric-icon"/>
+                        <VBox>
+                            <Label fx:id="lblCitasHoy" styleClass="metric-value" text="0"/>
+                            <Label text="Citas agendadas hoy" styleClass="metric-label"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
+
+                <VBox styleClass="metric-card" HBox.hgrow="ALWAYS" spacing="6">
+                    <HBox spacing="12" alignment="CENTER_LEFT">
+                        <Label text="Vehiculos" styleClass="metric-icon"/>
+                        <VBox>
+                            <Label fx:id="lblTotalVehiculos" styleClass="metric-value" text="0"/>
+                            <Label text="Vehiculos ingresados" styleClass="metric-label"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
+            </HBox>
+
+            <!-- Fila 2 -->
+            <HBox spacing="16">
+                <VBox styleClass="metric-card" HBox.hgrow="ALWAYS" spacing="6">
+                    <HBox spacing="12" alignment="CENTER_LEFT">
+                        <Label text="Clientes" styleClass="metric-icon"/>
+                        <VBox>
+                            <Label fx:id="lblClientesAtendidos" styleClass="metric-value" text="0"/>
+                            <Label text="Clientes atendidos hoy" styleClass="metric-label"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
+
+                <VBox styleClass="metric-card" HBox.hgrow="ALWAYS" spacing="6">
+                    <HBox spacing="12" alignment="CENTER_LEFT">
+                        <Label text="Pendientes" styleClass="metric-icon"/>
+                        <VBox>
+                            <Label fx:id="lblCitasPendientes" styleClass="metric-value" text="0"/>
+                            <Label text="Citas pendientes" styleClass="metric-label"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
+
+                <VBox styleClass="metric-card" HBox.hgrow="ALWAYS" spacing="6">
+                    <HBox spacing="12" alignment="CENTER_LEFT">
+                        <Label text="Promedio" styleClass="metric-icon"/>
+                        <VBox>
+                            <Label fx:id="lblPromedioIngreso" styleClass="metric-value" text="0"/>
+                            <Label text="Promedio por vehiculo" styleClass="metric-label"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
+            </HBox>
+
+            <!-- Fila 3: Tecnomecanica -->
+            <Label text="Estado Tecnomecanica" styleClass="chart-title"
+                   style="-fx-text-fill:#F3A800;-fx-font-size:13px;-fx-font-weight:bold;"/>
+            <HBox spacing="16">
+                <VBox styleClass="metric-card" HBox.hgrow="ALWAYS" spacing="6"
+                      style="-fx-border-color:#ef5350;-fx-border-width:0 0 3 0;">
+                    <HBox spacing="12" alignment="CENTER_LEFT">
+                        <Label text="X" styleClass="metric-icon"
+                               style="-fx-text-fill:#ef5350;"/>
+                        <VBox>
+                            <Label fx:id="lblTecnoVencidas" styleClass="metric-value" text="0"
+                                   style="-fx-text-fill:#ef5350;"/>
+                            <Label text="Vencidas" styleClass="metric-label"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
+
+                <VBox styleClass="metric-card" HBox.hgrow="ALWAYS" spacing="6"
+                      style="-fx-border-color:#F3A800;-fx-border-width:0 0 3 0;">
+                    <HBox spacing="12" alignment="CENTER_LEFT">
+                        <Label text="!" styleClass="metric-icon"
+                               style="-fx-text-fill:#F3A800;"/>
+                        <VBox>
+                            <Label fx:id="lblTecnoPorVencer" styleClass="metric-value" text="0"
+                                   style="-fx-text-fill:#F3A800;"/>
+                            <Label text="Por vencer (30 dias)" styleClass="metric-label"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
+
+                <VBox styleClass="metric-card" HBox.hgrow="ALWAYS" spacing="6"
+                      style="-fx-border-color:#66bb6a;-fx-border-width:0 0 3 0;">
+                    <HBox spacing="12" alignment="CENTER_LEFT">
+                        <Label text="OK" styleClass="metric-icon"
+                               style="-fx-text-fill:#66bb6a;"/>
+                        <VBox>
+                            <Label fx:id="lblTecnoVigentes" styleClass="metric-value" text="0"
+                                   style="-fx-text-fill:#66bb6a;"/>
+                            <Label text="Vigentes" styleClass="metric-label"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
+
+                <VBox styleClass="metric-card" HBox.hgrow="ALWAYS" spacing="6">
+                    <HBox spacing="12" alignment="CENTER_LEFT">
+                        <Label text="?" styleClass="metric-icon"/>
+                        <VBox>
+                            <Label fx:id="lblTecnoSinDatos" styleClass="metric-value" text="0"/>
+                            <Label text="Sin registrar" styleClass="metric-label"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
+            </HBox>
+
+            <!-- Grafico -->
+            <VBox styleClass="chart-card">
+                <Label text="Vehiculos por Tipo - Hoy" styleClass="chart-title"/>
+                <BarChart fx:id="chartVehiculos" animated="true" legendVisible="true"
+                          prefHeight="280">
+                    <xAxis><CategoryAxis label="Tipo"/></xAxis>
+                    <yAxis><NumberAxis label="Cantidad" minorTickCount="1"/></yAxis>
+                </BarChart>
+            </VBox>
+
+        </VBox>
+    </ScrollPane>
+
+</VBox>

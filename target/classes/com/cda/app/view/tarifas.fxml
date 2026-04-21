@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.cda.app.controller.TarifasController"
+      styleClass="main-root"
+      stylesheets="@styles.css"
+      VBox.vgrow="ALWAYS">
+
+    <VBox styleClass="page-header">
+        <Label styleClass="page-title" text="Tarifas"/>
+        <Label styleClass="page-subtitle" text="Costos por tipo y rango de modelo"/>
+    </VBox>
+
+    <VBox styleClass="module-content" VBox.vgrow="ALWAYS" spacing="14">
+        <padding><Insets top="20" right="28" bottom="20" left="28"/></padding>
+
+        <!-- Botones admin -->
+        <HBox fx:id="botonesAdmin" styleClass="action-bar" spacing="10">
+            <Button text="+ Nueva Tarifa"   styleClass="btn-primary"   onAction="#onNueva"/>
+            <Button text="✎ Editar"         styleClass="btn-secondary" onAction="#onEditar"/>
+            <Button text="🗑 Desactivar"    styleClass="btn-danger"    onAction="#onEliminar"/>
+        </HBox>
+
+        <!-- Tabla -->
+        <TableView fx:id="tableTarifas" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colTipo"     text="Tipo"          prefWidth="130"/>
+                <TableColumn fx:id="colDesde"    text="Modelo Desde"  prefWidth="120"/>
+                <TableColumn fx:id="colHasta"    text="Modelo Hasta"  prefWidth="120"/>
+                <TableColumn fx:id="colCosto"    text="Costo ($)"     prefWidth="140"/>
+                <TableColumn fx:id="colVigencia" text="Vigencia"      prefWidth="200"/>
+                <TableColumn fx:id="colActiva"   text="Estado"        prefWidth="90"/>
+            </columns>
+            <placeholder>
+                <Label text="No hay tarifas registradas." style="-fx-text-fill:#555;"/>
+            </placeholder>
+        </TableView>
+
+        <!-- ══ Formulario (admin) ══ -->
+        <VBox fx:id="formTarifa" styleClass="form-card" spacing="12">
+            <Label fx:id="lblFormTitle" text="Nueva Tarifa" styleClass="form-title"/>
+
+            <GridPane hgap="16" vgap="10">
+                <columnConstraints>
+                    <ColumnConstraints hgrow="ALWAYS" percentWidth="25"/>
+                    <ColumnConstraints hgrow="ALWAYS" percentWidth="25"/>
+                    <ColumnConstraints hgrow="ALWAYS" percentWidth="25"/>
+                    <ColumnConstraints hgrow="ALWAYS" percentWidth="25"/>
+                </columnConstraints>
+
+                <Label text="Tipo *"         styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <Label text="Modelo desde *" styleClass="form-label" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                <Label text="Modelo hasta *" styleClass="form-label" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+                <Label text="Costo ($) *"    styleClass="form-label" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+
+                <ComboBox fx:id="cmbTipoForm" styleClass="combo-box"  maxWidth="Infinity"
+                          GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <TextField fx:id="txtDesde"  promptText="1990" styleClass="text-field" maxWidth="Infinity"
+                           GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                <TextField fx:id="txtHasta"  promptText="2010" styleClass="text-field" maxWidth="Infinity"
+                           GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+                <TextField fx:id="txtCosto"  promptText="95000" styleClass="text-field" maxWidth="Infinity"
+                           GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+
+                <Label text="Vigente desde *" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                <Label text="Vigente hasta"   styleClass="form-label" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+                <DatePicker fx:id="dpVigenteDesde" maxWidth="Infinity"
+                            GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                <DatePicker fx:id="dpVigenteHasta" maxWidth="Infinity"
+                            GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+            </GridPane>
+
+            <HBox spacing="10" alignment="CENTER_RIGHT">
+                <Button text="Cancelar"   styleClass="btn-secondary" onAction="#onCancelarForm"/>
+                <Button text="✔ Guardar"  styleClass="btn-primary"   onAction="#onGuardarTarifa"/>
+            </HBox>
+        </VBox>
+
+    </VBox>
+</VBox>

@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.cda.app.controller.MainController"
+            styleClass="main-root"
+            stylesheets="@styles.css"
+            prefWidth="1150" prefHeight="720">
+
+    <!-- ══════════ SIDEBAR ══════════ -->
+    <left>
+        <VBox fx:id="sidebar" styleClass="sidebar">
+
+            <!-- Franja amber superior -->
+            <Region styleClass="sidebar-top-bar"/>
+
+            <!-- Header / Brand -->
+            <VBox styleClass="sidebar-header" spacing="2">
+                <Label text="CDA" styleClass="sidebar-brand-cda"/>
+                <Label text="SCOOTERS" styleClass="sidebar-brand-name"/>
+                <Label text="Revisión Técnico Mecánica" styleClass="sidebar-brand-sub"/>
+            </VBox>
+
+            <Region styleClass="sidebar-divider"/>
+
+            <!-- Menú principal -->
+            <Label text="MENÚ PRINCIPAL" styleClass="sidebar-section"/>
+
+            <Button fx:id="btnActiveDashboard"
+                    text="  📊   Dashboard"
+                    styleClass="sidebar-btn" maxWidth="Infinity"
+                    onAction="#onDashboard"/>
+
+            <Button fx:id="btnIngreso"
+                    text="  ➕   Nuevo Ingreso"
+                    styleClass="sidebar-btn" maxWidth="Infinity"
+                    onAction="#onIngreso"/>
+
+            <Button fx:id="btnCalendario"
+                    text="  📅   Calendario"
+                    styleClass="sidebar-btn" maxWidth="Infinity"
+                    onAction="#onCalendario"/>
+
+            <Button fx:id="btnTarifas"
+                    text="  💰   Tarifas"
+                    styleClass="sidebar-btn" maxWidth="Infinity"
+                    onAction="#onTarifas"/>
+
+            <Button fx:id="btnVehiculos"
+                    text="  🚗   Vehiculos"
+                    styleClass="sidebar-btn" maxWidth="Infinity"
+                    onAction="#onVehiculos"/>
+
+            <Button fx:id="btnRecordatorios"
+                    text="  🔔   Recordatorios"
+                    styleClass="sidebar-btn" maxWidth="Infinity"
+                    onAction="#onRecordatorios"/>
+
+            <Region styleClass="sidebar-divider"
+                    style="-fx-padding:6 0;"/>
+
+            <!-- Menú admin -->
+            <Label text="ADMINISTRACIÓN" styleClass="sidebar-section"/>
+
+            <Button fx:id="btnUsuarios"
+                    text="  👤   Usuarios"
+                    styleClass="sidebar-btn" maxWidth="Infinity"
+                    onAction="#onUsuarios"/>
+
+            <!-- Spacer -->
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <Region styleClass="sidebar-divider"/>
+
+            <!-- Usuario activo -->
+            <HBox styleClass="sidebar-user-panel" spacing="12" alignment="CENTER_LEFT">
+                <Label fx:id="lblAvatar" styleClass="sidebar-user-avatar" text="M"/>
+                <VBox spacing="2" HBox.hgrow="ALWAYS">
+                    <Label fx:id="lblUsuario" styleClass="sidebar-user-name" text="Usuario"/>
+                    <Label fx:id="lblRol"     styleClass="sidebar-user-role" text="ROL"/>
+                    <Button text="⏻  Cerrar sesión" styleClass="btn-logout"
+                            onAction="#onLogout"/>
+                </VBox>
+            </HBox>
+
+        </VBox>
+    </left>
+
+    <!-- ══════════ CONTENIDO ══════════ -->
+    <center>
+        <StackPane fx:id="contentArea" styleClass="content-area"/>
+    </center>
+
+</BorderPane>

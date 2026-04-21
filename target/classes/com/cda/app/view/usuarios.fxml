@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.cda.app.controller.UsuariosController"
+      styleClass="main-root"
+      stylesheets="@styles.css"
+      VBox.vgrow="ALWAYS">
+
+    <VBox styleClass="page-header">
+        <Label styleClass="page-title" text="Gestión de Usuarios"/>
+        <Label styleClass="page-subtitle" text="Solo visible para Administrador"/>
+    </VBox>
+
+    <VBox styleClass="module-content" VBox.vgrow="ALWAYS" spacing="14">
+        <padding><Insets top="20" right="28" bottom="20" left="28"/></padding>
+
+        <!-- Acciones -->
+        <HBox styleClass="action-bar" spacing="10">
+            <Button text="+ Nuevo Usuario"  styleClass="btn-primary"   onAction="#onNuevo"/>
+            <Button text="✎ Editar"         styleClass="btn-secondary" onAction="#onEditar"/>
+            <Button text="🗑 Desactivar"    styleClass="btn-danger"    onAction="#onEliminar"/>
+        </HBox>
+
+        <!-- Tabla -->
+        <TableView fx:id="tableUsuarios" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colId"      text="ID"      prefWidth="60"/>
+                <TableColumn fx:id="colNombre"  text="Nombre"  prefWidth="200"/>
+                <TableColumn fx:id="colCorreo"  text="Correo"  prefWidth="220"/>
+                <TableColumn fx:id="colRol"     text="Rol"     prefWidth="140"/>
+                <TableColumn fx:id="colActivo"  text="Estado"  prefWidth="90"/>
+            </columns>
+            <placeholder>
+                <Label text="No hay usuarios registrados." style="-fx-text-fill:#555;"/>
+            </placeholder>
+        </TableView>
+
+        <!-- Formulario -->
+        <VBox fx:id="formUsuario" styleClass="form-card" spacing="12">
+            <Label fx:id="lblFormTitle" text="Nuevo Usuario" styleClass="form-title"/>
+
+            <GridPane hgap="16" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints hgrow="ALWAYS" percentWidth="50"/>
+                    <ColumnConstraints hgrow="ALWAYS" percentWidth="50"/>
+                </columnConstraints>
+
+                <Label text="Nombre completo *" styleClass="form-label"
+                       GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <Label text="Correo electrónico *" styleClass="form-label"
+                       GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                <TextField fx:id="txtNombreU" promptText="Nombre completo"
+                           styleClass="text-field" maxWidth="Infinity"
+                           GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <TextField fx:id="txtCorreoU" promptText="correo@ejemplo.com"
+                           styleClass="text-field" maxWidth="Infinity"
+                           GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                <Label text="Contraseña" styleClass="form-label"
+                       GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                <Label text="Rol *" styleClass="form-label"
+                       GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+                <PasswordField fx:id="txtPasswordU" promptText="Mínimo 6 caracteres"
+                               styleClass="password-field" maxWidth="Infinity"
+                               GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+
+                <HBox spacing="12" alignment="CENTER_LEFT"
+                      GridPane.columnIndex="1" GridPane.rowIndex="3">
+                    <ComboBox fx:id="cmbRolU" styleClass="combo-box" HBox.hgrow="ALWAYS"
+                              maxWidth="Infinity"/>
+                    <CheckBox fx:id="chkActivoU" text="Activo" selected="true"/>
+                </HBox>
+            </GridPane>
+
+            <HBox spacing="10" alignment="CENTER_RIGHT">
+                <Button text="Cancelar"   styleClass="btn-secondary" onAction="#onCancelarForm"/>
+                <Button text="✔ Guardar"  styleClass="btn-primary"   onAction="#onGuardarUsuario"/>
+            </HBox>
+        </VBox>
+
+    </VBox>
+</VBox>
